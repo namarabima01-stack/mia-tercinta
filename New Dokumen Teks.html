@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Untuk Mia Adelia - Selamanya</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --rose-pink: #ff4d8d;
+      --rose-dark: #e6005c;
+      --gold: #ffd700;
+      --glass: rgba(15, 23, 42, 0.65);
+    }
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: #0a0118;
+      color: #f1f5f9;
+      font-family: 'Quicksand', sans-serif;
+      position: relative;
+    }
+
+    /* Animated Gradient Background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -50%; 
+      left: -50%;
+      width: 200%; 
+      height: 200%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(236, 72, 153, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(147, 51, 234, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(59, 130, 246, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 90% 10%, rgba(249, 168, 212, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 10% 90%, rgba(192, 38, 211, 0.25) 0%, transparent 50%);
+      animation: aurora 20s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes aurora {
+      0%, 100% { 
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      33% { 
+        transform: translate(30px, -30px) rotate(120deg) scale(1.1);
+        opacity: 0.9;
+      }
+      66% { 
+        transform: translate(-30px, 30px) rotate(240deg) scale(0.95);
+        opacity: 0.95;
+      }
+    }
+
+    /* Starfield Layer */
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkleStar 3s ease-in-out infinite;
+    }
+
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Floating Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.4;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .orb1 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #ec4899, transparent);
+      top: 20%; left: 10%;
+      animation: floatOrb1 15s ease-in-out infinite;
+    }
+
+    .orb2 {
+      width: 250px; height: 250px;
+      background: radial-gradient(circle, #9333ea, transparent);
+      bottom: 20%; right: 15%;
+      animation: floatOrb2 18s ease-in-out infinite;
+    }
+
+    .orb3 {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, #3b82f6, transparent);
+      top: 60%; left: 50%;
+      animation: floatOrb3 12s ease-in-out infinite;
+    }
+
+    @keyframes floatOrb1 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(100px, -80px); }
+    }
+
+    @keyframes floatOrb2 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-80px, 60px); }
+    }
+
+    @keyframes floatOrb3 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(50px, 50px); }
+    }
+
+    /* Particle Rain */
+    .particle-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: rgba(249, 168, 212, 0.8);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(249, 168, 212, 0.8);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) translateX(50px);
+        opacity: 0;
+      }
+    }
+
+    /* Mesh Gradient Overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: 
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          transparent 1px,
+          transparent 2px,
+          rgba(255, 255, 255, 0.03) 3px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          transparent 1px,
+          transparent 2px,
+          rgba(255, 255, 255, 0.03) 3px
+        );
+      opacity: 0.3;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+      gap: 2vh;
+    }
+
+    /* Header Styling */
+    .header { 
+      text-align: center; 
+      animation: fadeInDown 1.5s ease-out;
+    }
+    
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .main-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      background: linear-gradient(45deg, #f9a8d4, #d946ef, #f472b6, #d946ef, #f9a8d4);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 5s ease infinite;
+      filter: drop-shadow(0 0 30px rgba(217, 70, 239, 0.5));
+      margin-bottom: 10px;
+    }
+
+    @keyframes gradientShift { 
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #cbd5e1;
+      font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+
+    /* Garden & Roses - Kompak & Responsive */
+    .garden {
+      position: relative;
+      width: 100%;
+      max-width: min(600px, 80vw);
+      height: clamp(250px, 35vh, 350px);
+      margin: 1vh 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .rose-wrapper {
+      position: absolute;
+      cursor: pointer;
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      animation: roseAppear 1s ease-out backwards;
+    }
+
+    @keyframes roseAppear {
+      from { 
+        opacity: 0; 
+        transform: scale(0) rotate(-180deg); 
+      }
+      to { 
+        opacity: 1; 
+        transform: scale(1) rotate(0deg); 
+      }
+    }
+
+    .rose-wrapper:hover { 
+      transform: scale(1.25) rotate(10deg); 
+      z-index: 50; 
+      filter: brightness(1.2);
+    }
+
+    .rose { 
+      position: relative; 
+      width: clamp(60px, 10vw, 80px); 
+      height: clamp(60px, 10vw, 80px); 
+      filter: drop-shadow(0 0 20px var(--color)); 
+    }
+
+    .petal {
+      position: absolute;
+      background: var(--color);
+      width: 70%; 
+      height: 70%;
+      border-radius: 50% 0 50% 50%;
+      transform-origin: bottom right;
+      opacity: 0.92;
+      box-shadow: inset -5px -5px 15px rgba(0,0,0,0.3);
+    }
+
+    .p1 { transform: rotate(0deg); }
+    .p2 { transform: rotate(72deg); }
+    .p3 { transform: rotate(144deg); }
+    .p4 { transform: rotate(216deg); }
+    .p5 { transform: rotate(288deg); }
+    .p6 { transform: scale(0.65) rotate(35deg); filter: brightness(1.3); }
+    .p7 { transform: scale(0.65) rotate(105deg); filter: brightness(1.3); }
+
+    .rose-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 25%; 
+      height: 25%;
+      background: radial-gradient(circle, var(--gold), #b45309);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      box-shadow: 0 0 20px var(--gold);
+    }
+
+    .stem {
+      position: absolute;
+      top: 75%; 
+      left: 50%;
+      width: 4px; 
+      height: clamp(80px, 15vh, 120px);
+      background: linear-gradient(to bottom, #15803d, #064e3b);
+      transform: translateX(-50%);
+      border-radius: 2px;
+      z-index: -1;
+    }
+
+    /* Posisi Mawar - Lebih Kompak */
+    .r1 { 
+      top: 5%; 
+      left: 50%; 
+      transform: translateX(-50%);
+      --color: #ff4d8d; 
+      animation: float 6s infinite ease-in-out, roseAppear 1s ease-out backwards; 
+      animation-delay: 0s, 0.2s;
+    }
+    
+    .r2 { 
+      top: 45%; 
+      left: 10%; 
+      --color: #f43f5e; 
+      animation: float 7s infinite ease-in-out, roseAppear 1s ease-out backwards; 
+      animation-delay: 1s, 0.4s;
+    }
+    
+    .r3 { 
+      top: 45%; 
+      right: 10%; 
+      --color: #d946ef; 
+      animation: float 8s infinite ease-in-out, roseAppear 1s ease-out backwards; 
+      animation-delay: 2s, 0.6s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(8deg); }
+    }
+
+    /* Message Box - Compact */
+    .message-box {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      padding: clamp(20px, 4vh, 35px) clamp(25px, 5vw, 40px);
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      max-width: min(550px, 90vw);
+      text-align: center;
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: slideUp 1.5s ease-out 0.8s backwards;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .love-text {
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      line-height: 1.7;
+      letter-spacing: 0.3px;
+      margin-bottom: clamp(15px, 3vh, 20px);
+      font-weight: 400;
+      color: #e2e8f0;
+    }
+
+    .signature-quote {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      background: linear-gradient(to right, #f9a8d4, #d946ef);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(217, 70, 239, 0.3));
+    }
+
+    /* Hearts Animation */
+    .heart-particle {
+      position: fixed;
+      bottom: -20px;
+      user-select: none;
+      pointer-events: none;
+      z-index: 5;
+      animation: flyUp linear forwards;
+      font-size: 20px;
+    }
+
+    @keyframes flyUp {
+      to { 
+        transform: translateY(-110vh) rotate(720deg); 
+        opacity: 0; 
+      }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-height: 700px) {
+      .container { gap: 1vh; }
+      .garden { height: clamp(200px, 30vh, 280px); }
+      .main-title { margin-bottom: 5px; }
+    }
+
+    @media (max-width: 600px) {
+      .r2 { left: 5%; }
+      .r3 { right: 5%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background Elements -->
+  <div class="stars" id="starsContainer"></div>
+  
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  
+  <div class="particle-container" id="particleContainer"></div>
+
+  <div class="container">
+    <div class="header">
+      <h1 class="main-title">Mia Adelia</h1>
+      <p class="subtitle">
+        Teruntuk pasangan ku yang paling cantik di dunia...
+      </p>
+    </div>
+
+    <div class="garden">
+      <!-- Rose 1 - Center Top -->
+      <div class="rose-wrapper r1">
+        <div class="rose">
+          <div class="petal p1"></div>
+          <div class="petal p2"></div>
+          <div class="petal p3"></div>
+          <div class="petal p4"></div>
+          <div class="petal p5"></div>
+          <div class="petal p6"></div>
+          <div class="petal p7"></div>
+          <div class="rose-center"></div>
+        </div>
+        <div class="stem"></div>
+      </div>
+
+      <!-- Rose 2 - Left -->
+      <div class="rose-wrapper r2">
+        <div class="rose">
+          <div class="petal p1"></div>
+          <div class="petal p2"></div>
+          <div class="petal p3"></div>
+          <div class="petal p4"></div>
+          <div class="petal p5"></div>
+          <div class="petal p6"></div>
+          <div class="rose-center"></div>
+        </div>
+        <div class="stem"></div>
+      </div>
+
+      <!-- Rose 3 - Right -->
+      <div class="rose-wrapper r3">
+        <div class="rose">
+          <div class="petal p1"></div>
+          <div class="petal p2"></div>
+          <div class="petal p3"></div>
+          <div class="petal p4"></div>
+          <div class="petal p5"></div>
+          <div class="petal p6"></div>
+          <div class="rose-center"></div>
+        </div>
+        <div class="stem"></div>
+      </div>
+    </div>
+
+    <div class="message-box">
+      <p class="love-text">
+        "Jika mawar-mawar ini bisa bicara, mereka akan membisikkan namamu di setiap hembusan angin. Kamu bukan sekadar cinta, kamu adalah rumah tempat hatiku yang selalu ingin pulang di setiap saat."
+      </p>
+      <p class="signature-quote">I Love You, Sayang.</p>
+    </div>
+  </div>
+
+  <script>
+    // Generate Random Stars
+    function createStars() {
+      const container = document.getElementById('starsContainer');
+      const starCount = 100;
+      
+      for(let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.width = Math.random() * 3 + 1 + 'px';
+        star.style.height = star.style.width;
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        container.appendChild(star);
+      }
+    }
+
+    // Generate Falling Particles
+    function createParticles() {
+      const container = document.getElementById('particleContainer');
+      
+      for(let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = -10 + 'px';
+        particle.style.animationDelay = Math.random() * 5 + 's';
+        particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+        
+        // Random colors
+        const colors = [
+          'rgba(249, 168, 212, 0.8)',
+          'rgba(217, 70, 239, 0.8)',
+          'rgba(147, 51, 234, 0.8)',
+          'rgba(59, 130, 246, 0.7)'
+        ];
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.boxShadow = `0 0 10px ${particle.style.background}`;
+        
+        container.appendChild(particle);
+      }
+    }
+
+    // Initialize background
+    createStars();
+    createParticles();
+
+    // Animated Hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-particle');
+      heart.innerHTML = ['❤️', '💖', '✨', '🌸', '💕'][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+      heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+      heart.style.opacity = Math.random() * 0.6 + 0.4;
+      
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 10000);
+    }
+
+    setInterval(createHeart, 400);
+
+    // Interactive Rose Click
+    document.querySelectorAll('.rose-wrapper').forEach(rose => {
+      rose.addEventListener('click', () => {
+        for(let i = 0; i < 5; i++) {
+          setTimeout(() => createHeart(), i * 100);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
